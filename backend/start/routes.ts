@@ -38,3 +38,13 @@ router
 
 	router.resource('games', controllers.Games).apiOnly().use(['store', 'update', 'destroy'], [middleware.auth({guards: ['api']}), middleware.admin()])
 	router.resource('teams', controllers.Teams).apiOnly().use(['store', 'update', 'destroy'], middleware.auth({guards: ['api']}))
+
+	router.group(() => {
+		router.get('/t', [controllers.TeamMembers, 'index'])
+		router.get('/:userId', [controllers.TeamMembers, 'show'])
+		router.post('/', [controllers.TeamMembers, 'store']).use(middleware.auth({ guards: ['api'] }))
+		router.delete('/me', [controllers.TeamMembers, 'leave']).use(middleware.auth({ guards: ['api'] }))
+		router.delete('/:userId', [controllers.TeamMembers, 'destroy']).use(middleware.auth({ guards: ['api'] }))
+	})
+	.prefix('teams/:teamId/members')
+
