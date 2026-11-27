@@ -5,6 +5,9 @@ import Match from '#models/match'
 import Tournament from '#models/tournament'
 import TournamentEntry from '#models/tournament_entry'
 import Prediction from '#models/prediction'
+import db from '@adonisjs/lucid/services/db'
+import { Exception } from '@adonisjs/core/exceptions'
+import PredictionScoringService from '#services/prediction_scoring_service'
 
 import {
   matchValidator,
@@ -100,31 +103,38 @@ export default class MatchesController {
   /**
    * Modifier un match
    */
-  async update({ params, request, auth, response }: HttpContext) {
-    const user = await auth.getUserOrFail()
+  
+async update({ params, request, auth, response }: HttpContext) {
+  const user = await auth.getUserOrFail()
 
-    const match = await Match.query()
-      .where('tournament_id', params.tournament_id)
+  const tournament = await Tournament.findOrFail(params.tournament_id)
+
+  // Vérifier les autorisations
+  if (tournament.organizerId !== user.id && user.role !== 'admin') {
+    return response.forbidden({
+      message: "Vous n'êtes pas autorisé à modifier ce match",
+    })
+  }
+
+  const payload = await request.validateUsing(updateMatchValidator)
+
+  // Modifier le match et les pronostics dans une seule transaction
+  const match = await db.transaction(async (trx) => {
+    const match = await Match.query({ client: trx })
       .where('id', params.id)
+      .where('tournament_id', tournament.id)
+      .forUpdate()
       .firstOrFail()
 
-    const tournament = await Tournament.findOrFail(
-      match.tournamentId
-    )
-
-    // Vérifier les autorisations
-    if (tournament.organizerId !== user.id && user.role !== 'admin') {
-      return response.forbidden({
-        message: "Vous n'êtes pas autorisé à modifier ce match",
+    // Empêcher la modification d'un résultat déjà validé
+    if (match.status === 'completed') {
+      throw new Exception('Ce match est déjà terminé', {
+        status: 409,
       })
     }
 
-    const payload = await request.validateUsing(updateMatchValidator)
-
-    // Déterminer les scores après modification
     const homeScore = payload.homeScore ?? match.homeScore
     const awayScore = payload.awayScore ?? match.awayScore
-
     const newStatus = payload.status ?? match.status
 
     // Un match terminé doit avoir deux scores
@@ -135,17 +145,42 @@ export default class MatchesController {
         awayScore === null ||
         awayScore === undefined)
     ) {
-      return response.badRequest({
-        message: 'Les deux scores sont obligatoires pour terminer un match',
-      })
+      throw new Exception(
+        'Les deux scores sont obligatoires pour terminer un match',
+        { status: 400 }
+      )
     }
 
-    // Mettre à jour le match
+    // Enregistrer le résultat
     match.merge(payload)
+    match.useTransaction(trx)
     await match.save()
 
-    return response.ok(match)
-  }
+    // Calculer les points si le match vient de se terminer
+    if (newStatus === 'completed') {
+      const predictions = await Prediction.query({ client: trx })
+        .where('match_id', match.id)
+
+      for (const prediction of predictions) {
+        prediction.pointsEarned =
+          PredictionScoringService.calculatePoints(
+            prediction.predictedHomeScore,
+            prediction.predictedAwayScore,
+            homeScore!,
+            awayScore!
+          )
+
+        prediction.useTransaction(trx)
+        await prediction.save()
+      }
+    }
+
+    return match
+  })
+
+  return response.ok(match)
+}
+
 
   /**
    * Supprimer un match
