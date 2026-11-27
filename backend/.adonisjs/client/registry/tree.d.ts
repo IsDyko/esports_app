@@ -25,4 +25,11 @@ export interface ApiDefinition {
     update: typeof routes['games.update']
     destroy: typeof routes['games.destroy']
   }
+  teams: {
+    index: typeof routes['teams.index']
+    store: typeof routes['teams.store']
+    show: typeof routes['teams.show']
+    update: typeof routes['teams.update']
+    destroy: typeof routes['teams.destroy']
+  }
 }

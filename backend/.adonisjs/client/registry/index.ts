@@ -62,6 +62,36 @@ const routes = {
     tokens: [[0,"games"],[1,"id"]],
     types: placeholder as Registry['games.destroy']['types'],
   },
+  'teams.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/teams',
+    tokens: [[0,"teams"]],
+    types: placeholder as Registry['teams.index']['types'],
+  },
+  'teams.store': {
+    methods: ["POST"],
+    pattern: '/teams',
+    tokens: [[0,"teams"]],
+    types: placeholder as Registry['teams.store']['types'],
+  },
+  'teams.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/teams/:id',
+    tokens: [[0,"teams"],[1,"id"]],
+    types: placeholder as Registry['teams.show']['types'],
+  },
+  'teams.update': {
+    methods: ["PUT","PATCH"],
+    pattern: '/teams/:id',
+    tokens: [[0,"teams"],[1,"id"]],
+    types: placeholder as Registry['teams.update']['types'],
+  },
+  'teams.destroy': {
+    methods: ["DELETE"],
+    pattern: '/teams/:id',
+    tokens: [[0,"teams"],[1,"id"]],
+    types: placeholder as Registry['teams.destroy']['types'],
+  },
 } as const satisfies Record<string, AdonisEndpoint>
 
 export { routes }

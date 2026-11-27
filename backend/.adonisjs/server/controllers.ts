@@ -8,4 +8,5 @@ export const controllers = {
   Games: () => import('#controllers/games_controller'),
   NewAccount: () => import('#controllers/new_account_controller'),
   Profile: () => import('#controllers/profile_controller'),
+  Teams: () => import('#controllers/teams_controller'),
 }

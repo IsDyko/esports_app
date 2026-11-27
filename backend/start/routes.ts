@@ -36,4 +36,5 @@ router
   })
   .prefix('/api/v1')
 
-	router.resource('games', controllers.Games).apiOnly().use(['store', 'update', 'destroy'], middleware.auth({guards: ['api']}))
+	router.resource('games', controllers.Games).apiOnly().use(['store', 'update', 'destroy'], [middleware.auth({guards: ['api']}), middleware.admin()])
+	router.resource('teams', controllers.Teams).apiOnly().use(['store', 'update', 'destroy'], middleware.auth({guards: ['api']}))
