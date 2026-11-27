@@ -12,10 +12,11 @@ http:
       type: path
   auth:
     type: bearer
-    token: '{{token}}'
+    token: '{{token2}}'
 
 settings:
   encodeUrl: true
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+  forwardAuthorizationHeader: true
