@@ -39,8 +39,8 @@ router
 	router.resource('games', controllers.Games).apiOnly().use(['store', 'update', 'destroy'], [middleware.auth({guards: ['api']}), middleware.admin()])
 	router.resource('teams', controllers.Teams).apiOnly().use(['store', 'update', 'destroy'], middleware.auth({guards: ['api']}))
 	router.resource('tournaments', controllers.Tournaments).apiOnly().use(['store', 'update', 'destroy'], middleware.auth({ guards:['api'] })).use(['store'], middleware.admin())
-	router.resource('tournaments.matches', controllers.Matches).apiOnly().use(['store', 'update', 'destroy'], middleware.auth({ guards:['api'] })
-  )
+	router.resource('tournaments.matches', controllers.Matches).apiOnly().use(['store', 'update', 'destroy'], middleware.auth({ guards:['api'] }))
+	router.resource('matches.predictions', controllers.Predictions).apiOnly().use(['index', 'show', 'store', 'update', 'destroy'], middleware.auth({ guards: ['api'] }))
 
 	router.group(() => {
 		router.get('/t', [controllers.TeamMembers, 'index'])

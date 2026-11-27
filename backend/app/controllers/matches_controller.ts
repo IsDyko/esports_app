@@ -16,10 +16,10 @@ export default class MatchesController {
    * Lister les matchs d'un tournoi
    */
   async index({ params }: HttpContext) {
-    await Tournament.findOrFail(params.tournamentId)
+    await Tournament.findOrFail(params.tournament_id)
 
     return await Match.query()
-      .where('tournament_id', params.tournamentId)
+      .where('tournament_id', params.tournament_id)
       .preload('homeEntry', (query) => {
         query.preload('team')
       })
@@ -34,7 +34,7 @@ export default class MatchesController {
    */
   async show({ params }: HttpContext) {
     return await Match.query()
-      .where('tournament_id', params.tournamentId)
+      .where('tournament_id', params.tournament_id)
       .where('id', params.id)
       .preload('tournament')
       .preload('homeEntry', (query) => {
@@ -51,7 +51,7 @@ export default class MatchesController {
    */
   async store({ params, request, auth, response }: HttpContext) {
     const user = await auth.getUserOrFail()
-    const tournament = await Tournament.findOrFail(params.tournamentId)
+    const tournament = await Tournament.findOrFail(params.tournament_id)
 
     // Vérifier les autorisations
     if (tournament.organizerId !== user.id && user.role !== 'admin') {
@@ -104,7 +104,7 @@ export default class MatchesController {
     const user = await auth.getUserOrFail()
 
     const match = await Match.query()
-      .where('tournament_id', params.tournamentId)
+      .where('tournament_id', params.tournament_id)
       .where('id', params.id)
       .firstOrFail()
 
@@ -154,7 +154,7 @@ export default class MatchesController {
     const user = await auth.getUserOrFail()
 
     const match = await Match.query()
-      .where('tournament_id', params.tournamentId)
+      .where('tournament_id', params.tournament_id)
       .where('id', params.id)
       .firstOrFail()
 

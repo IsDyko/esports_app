@@ -320,6 +320,71 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/matches_controller').default['destroy']>>>
     }
   }
+  'matches.predictions.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/matches/:match_id/predictions'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { match_id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/predictions_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/predictions_controller').default['index']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/predictions_controller').default['index']>>>
+    }
+  }
+  'matches.predictions.store': {
+    methods: ["POST"]
+    pattern: '/matches/:match_id/predictions'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/prediction').predictionValidator)>>
+      paramsTuple: [ParamValue]
+      params: { match_id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/prediction').predictionValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/predictions_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/predictions_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/predictions_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'matches.predictions.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/matches/:match_id/predictions/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue, ParamValue]
+      params: { match_id: ParamValue; id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/predictions_controller').default['show']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/predictions_controller').default['show']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/predictions_controller').default['show']>>>
+    }
+  }
+  'matches.predictions.update': {
+    methods: ["PUT","PATCH"]
+    pattern: '/matches/:match_id/predictions/:id'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/prediction').updatePredictionValidator)>>
+      paramsTuple: [ParamValue, ParamValue]
+      params: { match_id: ParamValue; id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/prediction').updatePredictionValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/predictions_controller').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/predictions_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/predictions_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'matches.predictions.destroy': {
+    methods: ["DELETE"]
+    pattern: '/matches/:match_id/predictions/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue, ParamValue]
+      params: { match_id: ParamValue; id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/predictions_controller').default['destroy']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/predictions_controller').default['destroy']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/predictions_controller').default['destroy']>>>
+    }
+  }
   'team_members.index': {
     methods: ["GET","HEAD"]
     pattern: '/teams/:teamId/members/t'

@@ -152,6 +152,36 @@ const routes = {
     tokens: [[0,"tournaments"],[1,"tournament_id"],[0,"matches"],[1,"id"]],
     types: placeholder as Registry['tournaments.matches.destroy']['types'],
   },
+  'matches.predictions.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/matches/:match_id/predictions',
+    tokens: [[0,"matches"],[1,"match_id"],[0,"predictions"]],
+    types: placeholder as Registry['matches.predictions.index']['types'],
+  },
+  'matches.predictions.store': {
+    methods: ["POST"],
+    pattern: '/matches/:match_id/predictions',
+    tokens: [[0,"matches"],[1,"match_id"],[0,"predictions"]],
+    types: placeholder as Registry['matches.predictions.store']['types'],
+  },
+  'matches.predictions.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/matches/:match_id/predictions/:id',
+    tokens: [[0,"matches"],[1,"match_id"],[0,"predictions"],[1,"id"]],
+    types: placeholder as Registry['matches.predictions.show']['types'],
+  },
+  'matches.predictions.update': {
+    methods: ["PUT","PATCH"],
+    pattern: '/matches/:match_id/predictions/:id',
+    tokens: [[0,"matches"],[1,"match_id"],[0,"predictions"],[1,"id"]],
+    types: placeholder as Registry['matches.predictions.update']['types'],
+  },
+  'matches.predictions.destroy': {
+    methods: ["DELETE"],
+    pattern: '/matches/:match_id/predictions/:id',
+    tokens: [[0,"matches"],[1,"match_id"],[0,"predictions"],[1,"id"]],
+    types: placeholder as Registry['matches.predictions.destroy']['types'],
+  },
   'team_members.index': {
     methods: ["GET","HEAD"],
     pattern: '/teams/:teamId/members/t',
