@@ -122,6 +122,36 @@ const routes = {
     tokens: [[0,"tournaments"],[1,"id"]],
     types: placeholder as Registry['tournaments.destroy']['types'],
   },
+  'tournaments.matches.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/tournaments/:tournament_id/matches',
+    tokens: [[0,"tournaments"],[1,"tournament_id"],[0,"matches"]],
+    types: placeholder as Registry['tournaments.matches.index']['types'],
+  },
+  'tournaments.matches.store': {
+    methods: ["POST"],
+    pattern: '/tournaments/:tournament_id/matches',
+    tokens: [[0,"tournaments"],[1,"tournament_id"],[0,"matches"]],
+    types: placeholder as Registry['tournaments.matches.store']['types'],
+  },
+  'tournaments.matches.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/tournaments/:tournament_id/matches/:id',
+    tokens: [[0,"tournaments"],[1,"tournament_id"],[0,"matches"],[1,"id"]],
+    types: placeholder as Registry['tournaments.matches.show']['types'],
+  },
+  'tournaments.matches.update': {
+    methods: ["PUT","PATCH"],
+    pattern: '/tournaments/:tournament_id/matches/:id',
+    tokens: [[0,"tournaments"],[1,"tournament_id"],[0,"matches"],[1,"id"]],
+    types: placeholder as Registry['tournaments.matches.update']['types'],
+  },
+  'tournaments.matches.destroy': {
+    methods: ["DELETE"],
+    pattern: '/tournaments/:tournament_id/matches/:id',
+    tokens: [[0,"tournaments"],[1,"tournament_id"],[0,"matches"],[1,"id"]],
+    types: placeholder as Registry['tournaments.matches.destroy']['types'],
+  },
   'team_members.index': {
     methods: ["GET","HEAD"],
     pattern: '/teams/:teamId/members/t',
@@ -151,6 +181,30 @@ const routes = {
     pattern: '/teams/:teamId/members/:userId',
     tokens: [[0,"teams"],[1,"teamId"],[0,"members"],[1,"userId"]],
     types: placeholder as Registry['team_members.destroy']['types'],
+  },
+  'tournaments_entries.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/tournaments/:tournamentId/entries',
+    tokens: [[0,"tournaments"],[1,"tournamentId"],[0,"entries"]],
+    types: placeholder as Registry['tournaments_entries.index']['types'],
+  },
+  'tournaments_entries.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/tournaments/:tournamentId/entries/:id',
+    tokens: [[0,"tournaments"],[1,"tournamentId"],[0,"entries"],[1,"id"]],
+    types: placeholder as Registry['tournaments_entries.show']['types'],
+  },
+  'tournaments_entries.store': {
+    methods: ["POST"],
+    pattern: '/tournaments/:tournamentId/entries/teams/:teamId',
+    tokens: [[0,"tournaments"],[1,"tournamentId"],[0,"entries"],[0,"teams"],[1,"teamId"]],
+    types: placeholder as Registry['tournaments_entries.store']['types'],
+  },
+  'tournaments_entries.destroy': {
+    methods: ["DELETE"],
+    pattern: '/tournaments/:tournamentId/entries/teams/:teamId',
+    tokens: [[0,"tournaments"],[1,"tournamentId"],[0,"entries"],[0,"teams"],[1,"teamId"]],
+    types: placeholder as Registry['tournaments_entries.destroy']['types'],
   },
 } as const satisfies Record<string, AdonisEndpoint>
 

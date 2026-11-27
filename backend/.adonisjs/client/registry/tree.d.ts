@@ -38,6 +38,13 @@ export interface ApiDefinition {
     show: typeof routes['tournaments.show']
     update: typeof routes['tournaments.update']
     destroy: typeof routes['tournaments.destroy']
+    matches: {
+      index: typeof routes['tournaments.matches.index']
+      store: typeof routes['tournaments.matches.store']
+      show: typeof routes['tournaments.matches.show']
+      update: typeof routes['tournaments.matches.update']
+      destroy: typeof routes['tournaments.matches.destroy']
+    }
   }
   teamMembers: {
     index: typeof routes['team_members.index']
@@ -45,5 +52,11 @@ export interface ApiDefinition {
     store: typeof routes['team_members.store']
     leave: typeof routes['team_members.leave']
     destroy: typeof routes['team_members.destroy']
+  }
+  tournamentsEntries: {
+    index: typeof routes['tournaments_entries.index']
+    show: typeof routes['tournaments_entries.show']
+    store: typeof routes['tournaments_entries.store']
+    destroy: typeof routes['tournaments_entries.destroy']
   }
 }
