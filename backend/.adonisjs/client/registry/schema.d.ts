@@ -168,13 +168,13 @@ export interface Registry {
     methods: ["PUT","PATCH"]
     pattern: '/teams/:id'
     types: {
-      body: {}
+      body: ExtractBody<InferInput<(typeof import('#validators/update_game').updateGameValidator)>>
       paramsTuple: [ParamValue]
       params: { id: ParamValue }
-      query: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/update_game').updateGameValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/teams_controller').default['update']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/teams_controller').default['update']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/teams_controller').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/teams_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/teams_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'teams.destroy': {
@@ -188,6 +188,136 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/teams_controller').default['destroy']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/teams_controller').default['destroy']>>>
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/teams_controller').default['destroy']>>>
+    }
+  }
+  'tournaments.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/tournaments'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/tournaments_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/tournaments_controller').default['index']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/tournaments_controller').default['index']>>>
+    }
+  }
+  'tournaments.store': {
+    methods: ["POST"]
+    pattern: '/tournaments'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/tournament').tournamentValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/tournament').tournamentValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/tournaments_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/tournaments_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/tournaments_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'tournaments.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/tournaments/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/tournaments_controller').default['show']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/tournaments_controller').default['show']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/tournaments_controller').default['show']>>>
+    }
+  }
+  'tournaments.update': {
+    methods: ["PUT","PATCH"]
+    pattern: '/tournaments/:id'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/update_tournament').updateTournamentValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/update_tournament').updateTournamentValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/tournaments_controller').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/tournaments_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/tournaments_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'tournaments.destroy': {
+    methods: ["DELETE"]
+    pattern: '/tournaments/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/tournaments_controller').default['destroy']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/tournaments_controller').default['destroy']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/tournaments_controller').default['destroy']>>>
+    }
+  }
+  'team_members.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/teams/:teamId/members/t'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { teamId: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/team_members_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/team_members_controller').default['index']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/team_members_controller').default['index']>>>
+    }
+  }
+  'team_members.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/teams/:teamId/members/:userId'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue, ParamValue]
+      params: { teamId: ParamValue; userId: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/team_members_controller').default['show']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/team_members_controller').default['show']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/team_members_controller').default['show']>>>
+    }
+  }
+  'team_members.store': {
+    methods: ["POST"]
+    pattern: '/teams/:teamId/members'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { teamId: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/team_members_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/team_members_controller').default['store']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/team_members_controller').default['store']>>>
+    }
+  }
+  'team_members.leave': {
+    methods: ["DELETE"]
+    pattern: '/teams/:teamId/members/me'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { teamId: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/team_members_controller').default['leave']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/team_members_controller').default['leave']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/team_members_controller').default['leave']>>>
+    }
+  }
+  'team_members.destroy': {
+    methods: ["DELETE"]
+    pattern: '/teams/:teamId/members/:userId'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue, ParamValue]
+      params: { teamId: ParamValue; userId: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/team_members_controller').default['destroy']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/team_members_controller').default['destroy']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/team_members_controller').default['destroy']>>>
     }
   }
 }

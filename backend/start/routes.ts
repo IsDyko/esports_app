@@ -38,6 +38,7 @@ router
 
 	router.resource('games', controllers.Games).apiOnly().use(['store', 'update', 'destroy'], [middleware.auth({guards: ['api']}), middleware.admin()])
 	router.resource('teams', controllers.Teams).apiOnly().use(['store', 'update', 'destroy'], middleware.auth({guards: ['api']}))
+	router.resource('tournaments', controllers.Tournaments).apiOnly().use(['store', 'update', 'destroy'], middleware.auth({ guards:['api'] })).use(['store'], middleware.admin())
 
 	router.group(() => {
 		router.get('/t', [controllers.TeamMembers, 'index'])
@@ -47,4 +48,13 @@ router
 		router.delete('/:userId', [controllers.TeamMembers, 'destroy']).use(middleware.auth({ guards: ['api'] }))
 	})
 	.prefix('teams/:teamId/members')
+
+	router
+  .group(() => {
+    router.get('/', [controllers.TournamentsEntries, 'index'])
+    router.get('/:id', [controllers.TournamentsEntries, 'show'])
+    router.post('/teams/:teamId', [controllers.TournamentsEntries, 'store']).use(middleware.auth({ guards: ['api'] }))
+    router.delete('/teams/:teamId', [controllers.TournamentsEntries, 'destroy']).use(middleware.auth({ guards: ['api'] }))
+  })
+  .prefix('tournaments/:tournamentId/entries')
 

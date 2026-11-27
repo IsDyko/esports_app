@@ -10,4 +10,6 @@ export const controllers = {
   Profile: () => import('#controllers/profile_controller'),
   TeamMembers: () => import('#controllers/team_members_controller'),
   Teams: () => import('#controllers/teams_controller'),
+  Tournaments: () => import('#controllers/tournaments_controller'),
+  TournamentsEntries: () => import('#controllers/tournaments_entries_controller'),
 }

@@ -92,6 +92,66 @@ const routes = {
     tokens: [[0,"teams"],[1,"id"]],
     types: placeholder as Registry['teams.destroy']['types'],
   },
+  'tournaments.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/tournaments',
+    tokens: [[0,"tournaments"]],
+    types: placeholder as Registry['tournaments.index']['types'],
+  },
+  'tournaments.store': {
+    methods: ["POST"],
+    pattern: '/tournaments',
+    tokens: [[0,"tournaments"]],
+    types: placeholder as Registry['tournaments.store']['types'],
+  },
+  'tournaments.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/tournaments/:id',
+    tokens: [[0,"tournaments"],[1,"id"]],
+    types: placeholder as Registry['tournaments.show']['types'],
+  },
+  'tournaments.update': {
+    methods: ["PUT","PATCH"],
+    pattern: '/tournaments/:id',
+    tokens: [[0,"tournaments"],[1,"id"]],
+    types: placeholder as Registry['tournaments.update']['types'],
+  },
+  'tournaments.destroy': {
+    methods: ["DELETE"],
+    pattern: '/tournaments/:id',
+    tokens: [[0,"tournaments"],[1,"id"]],
+    types: placeholder as Registry['tournaments.destroy']['types'],
+  },
+  'team_members.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/teams/:teamId/members/t',
+    tokens: [[0,"teams"],[1,"teamId"],[0,"members"],[0,"t"]],
+    types: placeholder as Registry['team_members.index']['types'],
+  },
+  'team_members.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/teams/:teamId/members/:userId',
+    tokens: [[0,"teams"],[1,"teamId"],[0,"members"],[1,"userId"]],
+    types: placeholder as Registry['team_members.show']['types'],
+  },
+  'team_members.store': {
+    methods: ["POST"],
+    pattern: '/teams/:teamId/members',
+    tokens: [[0,"teams"],[1,"teamId"],[0,"members"]],
+    types: placeholder as Registry['team_members.store']['types'],
+  },
+  'team_members.leave': {
+    methods: ["DELETE"],
+    pattern: '/teams/:teamId/members/me',
+    tokens: [[0,"teams"],[1,"teamId"],[0,"members"],[0,"me"]],
+    types: placeholder as Registry['team_members.leave']['types'],
+  },
+  'team_members.destroy': {
+    methods: ["DELETE"],
+    pattern: '/teams/:teamId/members/:userId',
+    tokens: [[0,"teams"],[1,"teamId"],[0,"members"],[1,"userId"]],
+    types: placeholder as Registry['team_members.destroy']['types'],
+  },
 } as const satisfies Record<string, AdonisEndpoint>
 
 export { routes }
